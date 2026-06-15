@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu à la con : Trouve le Nombre !</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            text-align: center;
+            padding-top: 10vh;
+        }
+        .container {
+            background-color: #3f3f3f;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 50%;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #ff7b00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #e66a00;
+        }
+        #message {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Trouve le Nombre 🕵️‍♂️</h1>
+        <p>J'ai caché un nombre entre <strong>1 et 100</strong>. À toi de le deviner !</p>
+        
+        <input type="number" id="guess" placeholder="Ton nombre..." min="1" max="100">
+        <br>
+        <button onclick="verifier()">Deviner</button>
+        
+        <p id="message"></p>
+    </div>
+
+    <script>
+        // L'ordinateur choisit un nombre au hasard entre 1 et 100
+        const nombreSecret = Math.floor(Math.random() * 100) + 1;
+        let essais = 0;
+
+        function verifier() {
+            let proposition = parseInt(document.getElementById('guess').value);
+            let message = document.getElementById('message');
+            
+            if (isNaN(proposition)) {
+                message.innerHTML = "Mets un vrai nombre ! 🤨";
+                message.style.color = "#ff4d4d";
+                return;
+            }
+
+            essais++;
+
+            if (proposition === nombreSecret) {
+                message.innerHTML = `🎉 GAGNÉ ! Tu l'as trouvé en ${essais} essais.`;
+                message.style.color = "#4dff4d";
+            } else if (proposition < nombreSecret) {
+                message.innerHTML = "C'est plus grand ! ⬆️";
+                message.style.color = "#4da6ff";
+            } else {
+                message.innerHTML = "C'est plus petit ! ⬇️";
+                message.style.color = "#ffb34d";
+            }
+        }
+    </script>
+</body>
+</html>
